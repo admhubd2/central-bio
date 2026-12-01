@@ -1,4 +1,4 @@
-const CACHE = 'casca-bio-v1';
+const CACHE = 'casca-bio-v2';
 const ARQUIVOS = ['./', './index.html', './config.js', './manifest.webmanifest', './icone-192.png', './icone-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
